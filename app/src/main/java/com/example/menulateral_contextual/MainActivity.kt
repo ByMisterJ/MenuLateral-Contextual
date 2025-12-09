@@ -1,72 +1,59 @@
 package com.example.menulateral_contextual
 
 import android.os.Bundle
-import android.view.MenuItem
-import android.view.View
-import android.widget.ArrayAdapter
-import android.widget.Spinner
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import com.google.android.material.navigation.NavigationView
 import androidx.drawerlayout.widget.DrawerLayout
-import androidx.appcompat.widget.Toolbar
-import com.example.mymail.PlaceholderFragment
+import android.view.MenuItem
+import androidx.fragment.app.Fragment
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var navView: NavigationView
-    private lateinit var toggle: ActionBarDrawerToggle
-    private val emails = listOf("carladom@gmail.com", "alu123@ieselcaminas.org", "correocarla@gmail.es")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
         drawerLayout = findViewById(R.id.drawer_layout)
         navView = findViewById(R.id.nav_view)
 
-        toggle = ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.open_drawer, R.string.close_drawer)
+        val toggle = ActionBarDrawerToggle(
+            this, drawerLayout, toolbar,
+            R.string.navigation_drawer_open, R.string.navigation_drawer_close
+        )
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
 
         navView.setNavigationItemSelectedListener(this)
 
-        // Setup header spinner
-        val header: View = navView.getHeaderView(0)
-        val spinner = header.findViewById<Spinner>(R.id.email_spinner)
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, emails)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter
-
-        // Cargar fragment inicial (Inbox)
+        // Cargar fragment inicial (Home)
         if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, PlaceholderFragment.newInstance("Inbox"))
-                .commit()
-            navView.setCheckedItem(R.id.nav_inbox)
-            supportActionBar?.title = "Inbox"
+            replaceFragment(HomeFragment(), "Home")
+            navView.setCheckedItem(R.id.nav_home)
         }
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_inbox -> replaceFragment("Inbox")
-            R.id.nav_outbox -> replaceFragment("Outbox")
-            R.id.nav_trash -> replaceFragment("Trash")
-            R.id.nav_spam -> replaceFragment("Spam")
+            R.id.nav_home -> replaceFragment(HomeFragment(), "Home")
+            R.id.nav_gallery -> replaceFragment(GalleryFragment(), "Gallery")
+            R.id.nav_slideshow -> replaceFragment(SlideshowFragment(), "Slideshow")
         }
         drawerLayout.closeDrawer(GravityCompat.START)
         return true
     }
 
-    private fun replaceFragment(title: String) {
+    private fun replaceFragment(fragment: Fragment, title: String) {
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, PlaceholderFragment.newInstance(title))
+            .replace(R.id.fragment_container, fragment)
             .commit()
         supportActionBar?.title = title
     }

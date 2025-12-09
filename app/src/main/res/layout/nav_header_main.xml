@@ -1,28 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
+    android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="160dp"
-    android:padding="16dp"
-    android:gravity="bottom"
-    android:background="@color/azul_celeste">
+    android:background="@drawable/nav_header_background"
+    android:gravity="bottom">
 
-    <!-- Imagen circular (usamos ShapeableImageView de Material) -->
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/profile_image"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/imagen"
-        android:contentDescription="Profile" />
-
-    <!-- Spinner con direcciones -->
-    <Spinner
-        android:id="@+id/email_spinner"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/nav_header_title"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:spinnerMode="dropdown" />
-
+        android:text="My Application"
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 </LinearLayout>
